@@ -3,42 +3,134 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pilot Zoom | Coming soon</title>
-    <meta name="description" content="Software for equipment finance brokers." />
+    <title>PilotZoom | Coming soon</title>
+    <meta name="description" content="Bringing brokers and lenders together to move equipment finance deals forward." />
+    <meta name="theme-color" content="#01271f" />
     <link rel="icon" href="icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&display=swap" />
     <style>
       * { box-sizing: border-box; margin: 0; }
       body {
+        position: relative;
         min-height: 100vh;
         min-height: 100svh;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 4rem 1.5rem;
-        text-align: center;
-        background: #fff;
-        color: #0a0a0a;
-        font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        overflow-x: hidden;
+        background: linear-gradient(#1b4f3d, #0f352a);
+        color: #f8faf6;
+        font-family: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
       }
-      img { width: 80px; height: 80px; }
-      .name { margin-top: 1.25rem; font-size: 1.125rem; font-weight: 500; }
-      h1 {
-        margin-top: 2.5rem;
-        font-size: clamp(3rem, 11vw, 4.5rem);
-        font-weight: 600;
-        line-height: 1.02;
-        letter-spacing: -0.025em;
-        color: #1b402e;
+      /* The dark side of the diagonal split */
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#01271f, #001f17);
+        clip-path: polygon(0 0, 69.2% 0, 49.4% 100%, 0 100%);
       }
-      .line { margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.55; color: #5c5c5c; }
+      .brand {
+        position: absolute;
+        z-index: 2;
+        top: 3.2vw;
+        left: 4vw;
+        font-size: clamp(1.625rem, 3.2vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      main { position: relative; flex: 1; display: flex; align-items: center; }
+      .copy { position: relative; z-index: 2; padding: 7rem 0 5rem 4vw; }
+      .soon {
+        font-size: clamp(0.8125rem, 1.45vw, 1.875rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #cdf63a;
+      }
+      h1 {
+        margin-top: 0.42em;
+        font-size: 5.6vw;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .cleared {
+        margin-top: 0.22em;
+        font-size: 3.8vw;
+        line-height: 1.1;
+        letter-spacing: -0.012em;
+        white-space: nowrap;
+      }
+      .line {
+        margin-top: 1.7em;
+        font-size: clamp(1rem, 1.82vw, 2.5rem);
+        font-weight: 500;
+        line-height: 1.42;
+        color: #e4ebe4;
+      }
+      .ticket {
+        position: absolute;
+        z-index: 1;
+        left: 41.875vw;
+        top: 50%;
+        width: 57.6vw;
+        height: auto;
+        transform: translateY(-43.5%);
+        animation: board 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @keyframes board {
+        from { opacity: 0; transform: translate(7%, -38%) rotate(3deg); }
+      }
+
+      @media (max-width: 860px) {
+        body::before { clip-path: polygon(0 0, 125% 0, 45% 100%, 0 100%); }
+        .brand { top: 1.75rem; left: 1.5rem; }
+        main { flex-direction: column; align-items: flex-start; justify-content: center; }
+        .copy { padding: 6.5rem 1.5rem 0; }
+        .soon { font-size: 0.875rem; }
+        h1 { font-size: min(12vw, 5rem); }
+        .cleared { font-size: min(8.4vw, 3.4rem); }
+        .line { margin-top: 1.25em; font-size: clamp(1.0625rem, 2.9vw, 1.375rem); }
+        .line br { display: none; }
+        .ticket {
+          position: relative;
+          left: auto;
+          top: auto;
+          width: 98.5vw;
+          margin: 0.5rem 0 1rem 1.5vw;
+          transform: none;
+        }
+        @keyframes board {
+          from { opacity: 0; transform: translate(7%, 5%) rotate(3deg); }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ticket { animation: none; }
+      }
     </style>
   </head>
   <body>
-    <img src="logo.png" alt="" width="80" height="80" />
-    <p class="name">Pilot Zoom</p>
-    <h1>Coming soon</h1>
-    <p class="line">Software for equipment finance brokers.</p>
+    <p class="brand">PilotZoom</p>
+    <main>
+      <div class="copy">
+        <p class="soon">Coming soon</p>
+        <h1>Boarding soon.</h1>
+        <p class="cleared">Cleared for closing.</p>
+        <p class="line">Bringing brokers and lenders together <br />to move equipment finance deals forward.</p>
+      </div>
+      <img
+        class="ticket"
+        src="ticket.webp"
+        width="2212"
+        height="1440"
+        alt="A boarding pass. Its route draws a letter Z from BRK, the broker, through LDR, the lender, to a green stub with a check mark that reads Funded."
+      />
+    </main>
   </body>
 </html>
